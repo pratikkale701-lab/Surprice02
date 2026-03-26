@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secure Access</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0a0a0a;
+  font-family: "Courier New", monospace;
+  color: #00ff9f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+/* Buttons */
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: 1px solid #00ff9f;
+  background: #111;
+  color: #00ff9f;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #00ff9f;
+  color: black;
+}
+
+/* Hidden */
+.hidden { display: none; }
+
+/* Face Scan */
+#scanBox {
+  width: 260px;
+  height: 320px;
+  border: 2px solid #00ff9f;
+  position: relative;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+#scanBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Scan line */
+.scan-line {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #00ff9f;
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+/* Terminal */
+#terminal {
+  width: 80%;
+  max-width: 700px;
+  margin-top: 20px;
+}
+
+/* Reveal */
+#reveal {
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: 0.8s;
+}
+
+#reveal.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#reveal img {
+  max-width: 300px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255,0,100,0.6);
+}
+
+.message {
+  color: white;
+  margin-top: 15px;
+  font-size: 24px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Step 1 -->
+<button id="startBtn">📱 Start Mobile Access</button>
+
+<!-- Step 2 -->
+<div id="verify" class="hidden">
+  <p>Verify User:</p>
+  <button onclick="startScan()">👉 Shivai</button>
+</div>
+
+<!-- Step 3 Face Scan -->
+<div id="scanSection" class="hidden">
+  <p>Scanning Face...</p>
+  <div id="scanBox">
+    <img src="Pratik.jpg"> <!-- same image used -->
+    <div class="scan-line"></div>
+  </div>
+</div>
+
+<!-- Step 4 Terminal -->
+<div id="terminal" class="hidden"></div>
+
+<!-- Step 5 Reveal -->
+<div id="reveal">
+  <img src="Shivai.jpeg">
+  <div class="message">Surprise 😄❤️ This is for you</div>
+</div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const verify = document.getElementById("verify");
+const scanSection = document.getElementById("scanSection");
+const terminal = document.getElementById("terminal");
+
+startBtn.onclick = () => {
+  startBtn.style.display = "none";
+  verify.classList.remove("hidden");
+};
+
+function startScan() {
+  verify.style.display = "none";
+  scanSection.classList.remove("hidden");
+
+  setTimeout(() => {
+    scanSection.style.display = "none";
+    startHack();
+  }, 3000); // scan duration
+}
+
+const lines = [
+  "Face matched ✔",
+  "Accessing device...",
+  "Decrypting data...",
+  "Gallery opened...",
+  "Target locked...",
+  "Launching reveal..."
+];
+
+let i = 0, j = 0;
+
+function startHack() {
+  terminal.classList.remove("hidden");
+  typeLine();
+}
+
+function typeLine() {
+  if (i < lines.length) {
+    if (j < lines[i].length) {
+      terminal.innerHTML += lines[i][j];
+      j++;
+      setTimeout(typeLine, 30);
+    } else {
+      terminal.innerHTML += "<br>";
+      i++;
+      j = 0;
+      setTimeout(typeLine, 400);
+    }
+  } else {
+    setTimeout(showReveal, 800);
+  }
+}
+
+function showReveal() {
+  terminal.style.display = "none";
+  document.getElementById("reveal").classList.add("show");
+}
+</script>
+
+</body>
+</html>
